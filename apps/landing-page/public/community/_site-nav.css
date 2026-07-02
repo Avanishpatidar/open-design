@@ -1013,10 +1013,15 @@ html { scroll-padding-top: 110px; }
 /* Avatar menu — a borderless <details> whose summary is the avatar disc. */
 .nav-account-menu {
   position: relative;
+  display: inline-flex;
+  align-items: center;
 }
 .nav-account-trigger {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   cursor: pointer;
   list-style: none;
   border-radius: 999px;
@@ -1033,6 +1038,7 @@ html { scroll-padding-top: 110px; }
   width: 32px;
   height: 32px;
   border-radius: 50%;
+  display: block;
   flex-shrink: 0;
   object-fit: cover;
 }
