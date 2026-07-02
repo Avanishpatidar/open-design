@@ -13,15 +13,15 @@
   const DISCORD = 'https://discord.gg/mHAjSMV6gz';
   const REPO = 'https://github.com/nexu-io/open-design';
   const X_PROFILE = 'https://x.com/OpenDesignHQ';
-  const AMR_URL = 'https://open-design.ai/amr/';
-  // Open Design Cloud (AMR) account entry — mirrors header.tsx defaults so the
+  const CLOUD_URL = 'https://open-design.ai/cloud/';
+  // Open Design Cloud account entry — mirrors header.tsx defaults so the
   // static community pages show the same sign-in / account state as the main
   // site. The main header derives its post-login home from `href('/')`; these
   // community pages are the default (English) locale with no locale prefix
   // (`<html lang="en">`), so the equivalent home is the locale-neutral root `/`.
   const AMR_API_BASE = 'https://amr-api.open-design.ai';
-  const AMR_LOGIN_URL = 'https://open-design.ai/amr/login';
-  const AMR_CONSOLE_URL = 'https://open-design.ai/amr?source=open_design';
+  const AMR_LOGIN_URL = 'https://open-design.ai/cloud/login';
+  const AMR_CONSOLE_URL = 'https://open-design.ai/cloud/wallet?source=open_design';
   const AMR_HOME = '/';
 
   const renderSiteNav = () => `
@@ -78,7 +78,7 @@
                   Agent<span class="dropdown-caret" aria-hidden="true">▾</span>
                 </a>
                 <ul class="nav-dropdown nav-dropdown-solution" aria-label="Agent">
-                  <li><a href="${AMR_URL}"><span class="dropdown-name">Open Design</span><span class="dropdown-blurb">专业设计 Agent、零配置使用、自带 SOTA 模型与 Harness</span></a></li>
+                  <li><a href="${CLOUD_URL}"><span class="dropdown-name">Open Design</span><span class="dropdown-blurb">专业设计 Agent、零配置使用、自带 SOTA 模型与 Harness</span></a></li>
                   <li><a href="/zh/agents/codex-design/"><span class="dropdown-name">Codex</span></a></li>
                   <li><a href="/zh/agents/cursor-design/"><span class="dropdown-name">Cursor Agent</span></a></li>
                   <li><a href="/zh/agents/claude-code-design/"><span class="dropdown-name">Claude Code</span></a></li>
@@ -212,7 +212,7 @@
     placeholder.outerHTML = renderSiteNav();
   }
 
-  // Open Design Cloud (AMR) header account. Ported 1:1 from
+  // Open Design Cloud header account. Ported 1:1 from
   // `app/_components/header-enhancer.astro` so these static pages detect a cloud
   // session, swap the "登录" link for an avatar menu, drive popup login, and
   // handle sign-out. Every network path fails closed to the signed-out state.
@@ -324,7 +324,7 @@
         const top = Math.round(dy + (vh - H) / 2);
         const popup = window.open(
           loginUrl,
-          'od-amr-login',
+          'od-cloud-login',
           `width=${W},height=${H},left=${left},top=${top},menubar=no,toolbar=no,location=yes`,
         );
         if (!popup) {

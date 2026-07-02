@@ -963,7 +963,7 @@
 body { padding-top: 88px; }
 html { scroll-padding-top: 110px; }
 
-/* --- Open Design Cloud (AMR) account entry — ported from app/globals.css to keep the static community header in sync with the main site. --- */
+/* --- Open Design Cloud account entry — ported from app/globals.css to keep the static community header in sync with the main site. --- */
 .nav-account {
   display: inline-flex;
   align-items: center;
